@@ -1,153 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechBench | Computer Repair Tracker</title>
-  <link rel="stylesheet" href="css/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TechBench | Computer Repair Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>TechBench</h1>
-      <span class="badge">Repair Shop Manager</span>
-    </div>
-    <div class="topbar-actions">
-      <button id="exportBtn" class="btn btn-secondary" title="Download backup JSON">Export Backup</button>
-      <label for="importInput" class="btn btn-secondary" title="Restore from JSON">
-        Import Backup
-        <input type="file" id="importInput" accept=".json" hidden />
-      </label>
-      <button id="newTicketBtn" class="btn btn-primary">+ New Repair Ticket</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Dashboard Stats -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">Active Repairs</span>
-        <strong id="statActive" class="stat-value">0</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Ready for Pickup</span>
-        <strong id="statReady" class="stat-value">0</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Total Time Logged</span>
-        <strong id="statTime" class="stat-value">0h 0m</strong>
-      </div>
-      <div class="stat-card highlight">
-        <span class="stat-label">Total Revenue</span>
-        <strong id="statRevenue" class="stat-value">€0.00</strong>
-      </div>
-    </section>
-
-    <!-- Search & Status Filters -->
-    <section class="controls-bar">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="Search by customer name, phone, device, serial, or ticket #..."
-      />
-      <div class="filter-tabs" id="filterTabs">
-        <button class="tab active" data-status="ALL">All</button>
-        <button class="tab" data-status="Diagnosing">Diagnosing</button>
-        <button class="tab" data-status="Waiting for Parts">Waiting for Parts</button>
-        <button class="tab" data-status="In Progress">In Progress</button>
-        <button class="tab" data-status="Ready for Pickup">Ready for Pickup</button>
-        <button class="tab" data-status="Completed">Completed</button>
-      </div>
-    </section>
-
-    <!-- Tickets List -->
-    <section id="ticketsContainer" class="tickets-grid"></section>
-  </main>
-
-  <!-- Create / Edit Ticket Modal -->
-  <div id="ticketModal" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modalTitle">New Repair Ticket</h2>
-        <button id="closeModalBtn" class="icon-btn">&times;</button>
-      </div>
-
-      <form id="ticketForm">
-        <input type="hidden" id="ticketId" />
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="customerName">Customer Name *</label>
-            <input type="text" id="customerName" required placeholder="e.g. Nikos Papadopoulos" />
-          </div>
-
-          <div class="form-group">
-            <label for="customerPhone">Customer Phone Number *</label>
-            <input type="tel" id="customerPhone" required placeholder="e.g. 6912345678" />
-          </div>
-
-          <div class="form-group">
-            <label for="deviceName">Customer Device *</label>
-            <input type="text" id="deviceName" required placeholder="e.g. Lenovo ThinkPad T480 / Custom PC / PS5" />
-          </div>
-
-          <div class="form-group">
-            <label for="deviceSerial">Serial / IMEI / Password (Optional)</label>
-            <input type="text" id="deviceSerial" placeholder="e.g. SN: PF12345 | PIN: 1234" />
-          </div>
-
-          <div class="form-group">
-            <label for="status">Repair Status</label>
-            <select id="status">
-              <option value="Diagnosing">Diagnosing</option>
-              <option value="Waiting for Parts">Waiting for Parts</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Ready for Pickup">Ready for Pickup</option>
-              <option value="Completed">Completed</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="amountEarned">Money Earned (€)</label>
-            <input type="number" id="amountEarned" step="0.01" min="0" value="0" placeholder="0.00" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="deviceIssue">Issue of Device *</label>
-          <textarea id="deviceIssue" rows="3" required placeholder="Describe symptoms, customer complaint, and accessories left behind..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="techNotes">Technician Notes / Work Done</label>
-          <textarea id="techNotes" rows="2" placeholder="Parts replaced, diagnostics run, thermal paste changed..."></textarea>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="manualHours">Time Spent — Hours</label>
-            <input type="number" id="manualHours" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="manualMinutes">Time Spent — Minutes</label>
-            <input type="number" id="manualMinutes" min="0" max="59" value="0" />
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Ticket</button>
-        </div>
-      </form>
-    </div>
+<header class="topbar">
+  <div class="brand"><h1>TechBench</h1><span class="badge">Repair Shop Manager</span></div>
+  <div class="topbar-actions">
+    <button id="themeBtn" class="btn btn-ghost" title="Toggle dark mode">Theme</button>
+    <button id="csvBtn" class="btn btn-secondary">Export CSV</button>
+    <button id="exportBtn" class="btn btn-secondary" title="Download backup JSON">Export Backup</button>
+    <label for="importInput" class="btn btn-secondary" title="Restore from JSON">Import Backup
+      <input type="file" id="importInput" accept=".json" hidden /></label>
+    <button id="newTicketBtn" class="btn btn-primary">+ New Ticket <kbd>N</kbd></button>
   </div>
+</header>
 
-  <!-- Hidden Printable Receipt Area -->
-  <div id="printArea" class="print-only"></div>
+<main class="container">
+  <section class="stats-grid">
+    <div class="stat-card"><span class="stat-label">Active repairs</span><strong id="statActive" class="stat-value">0</strong></div>
+    <div class="stat-card"><span class="stat-label">Ready for pickup</span><strong id="statReady" class="stat-value">0</strong></div>
+    <div class="stat-card"><span class="stat-label">Time logged</span><strong id="statTime" class="stat-value">0h 0m</strong></div>
+    <div class="stat-card highlight"><span class="stat-label">Revenue</span><strong id="statRevenue" class="stat-value">€0.00</strong><small id="statProfit"></small></div>
+  </section>
 
-  <script src="js/storage.js"></script>
-  <script src="js/print.js"></script>
-  <script src="js/app.js"></script>
+  <section class="controls-bar">
+    <input type="search" id="searchInput" class="search-input" placeholder="Search customer, phone, device, serial or ticket #   ( / )" />
+    <select id="sortSelect" class="sort" aria-label="Sort tickets">
+      <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+      <option value="priority">Priority</option><option value="revenue">Highest revenue</option>
+    </select>
+    <div class="filter-tabs" id="filterTabs"></div>
+  </section>
+
+  <section id="ticketsContainer" class="tickets-grid"></section>
+</main>
+
+<div id="ticketModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div class="modal-header"><h2 id="modalTitle">New repair ticket</h2><button id="closeModalBtn" class="icon-btn" aria-label="Close">&times;</button></div>
+    <form id="ticketForm">
+      <input type="hidden" id="ticketId" />
+      <div class="form-grid">
+        <div class="form-group"><label for="customerName">Customer name *</label><input type="text" id="customerName" required placeholder="e.g. Nikos Papadopoulos" /></div>
+        <div class="form-group"><label for="customerPhone">Phone number *</label><input type="tel" id="customerPhone" required placeholder="e.g. 6912345678" /></div>
+        <div class="form-group"><label for="deviceName">Device *</label><input type="text" id="deviceName" required placeholder="e.g. Lenovo ThinkPad T480 / PS5" /></div>
+        <div class="form-group"><label for="deviceSerial">Serial / IMEI / password</label><input type="text" id="deviceSerial" placeholder="e.g. SN: PF12345 | PIN: 1234" /></div>
+        <div class="form-group"><label for="status">Status</label><select id="status"></select></div>
+        <div class="form-group"><label for="priority">Priority</label>
+          <select id="priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+        <div class="form-group"><label for="amountEarned">Charged to customer (€)</label><input type="number" id="amountEarned" step="0.01" min="0" value="0" /></div>
+        <div class="form-group"><label for="partsCost">Parts cost (€)</label><input type="number" id="partsCost" step="0.01" min="0" value="0" /></div>
+      </div>
+      <div class="form-group"><label for="deviceIssue">Issue *</label><textarea id="deviceIssue" rows="3" required placeholder="Symptoms, customer complaint, accessories left behind..."></textarea></div>
+      <div class="form-group"><label for="techNotes">Technician notes / work done</label><textarea id="techNotes" rows="2" placeholder="Parts replaced, diagnostics run, thermal paste changed..."></textarea></div>
+      <div class="form-grid">
+        <div class="form-group"><label for="manualHours">Time spent: hours</label><input type="number" id="manualHours" min="0" value="0" /></div>
+        <div class="form-group"><label for="manualMinutes">Time spent: minutes</label><input type="number" id="manualMinutes" min="0" max="59" value="0" /></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save ticket</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="printArea" class="print-only"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/print.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
